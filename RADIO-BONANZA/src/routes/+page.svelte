@@ -7,7 +7,7 @@
     let progressPercent = $state(0);
     let currentSongTime = $state(0);
 
-    // Config (validated in src/env.ts, defaults to 3)
+    // Config
     const pastSongsAmount = PUBLIC_PAST_SONGS_AMOUNT;
 
     const ALARM_ARTIST = 'Sondre Lerche';
