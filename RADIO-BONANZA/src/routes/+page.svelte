@@ -1,21 +1,14 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { getCurrentPlaying, getLatestLiveElements, type DetailedRadioLiveElement } from '$lib/api/nrk-data.js';
-    import fallbackImage from '$lib/assets/nrkp3-logo.jpg';
-    import { env } from '$env/dynamic/public';
+    import { getCurrentPlaying, getLatestLiveElements, type DetailedRadioLiveElement } from '#lib/api/nrk-data.ts';
+    import fallbackImage from '#lib/assets/nrkp3-logo.jpg';
+    import { PUBLIC_PAST_SONGS_AMOUNT } from '$app/env/public';
 
     let progressPercent = $state(0);
     let currentSongTime = $state(0);
 
-    // Config
-    const parsedLastSongsAmount = Number(env.PUBLIC_PAST_SONGS_AMOUNT);
-    const isValidLastSongsAmount = Number.isInteger(parsedLastSongsAmount) && parsedLastSongsAmount > 0;
-
-    if (env.PUBLIC_PAST_SONGS_AMOUNT !== undefined && !isValidLastSongsAmount) {
-        console.warn(`PUBLIC_PAST_SONGS_AMOUNT must be a positive integer, got "${env.PUBLIC_PAST_SONGS_AMOUNT}". Falling back to 3.`);
-    }
-
-    const pastSongsAmount = isValidLastSongsAmount ? parsedLastSongsAmount : 3;
+    // Config (validated in src/env.ts, defaults to 3)
+    const pastSongsAmount = PUBLIC_PAST_SONGS_AMOUNT;
 
     const ALARM_ARTIST = 'Sondre Lerche';
 
