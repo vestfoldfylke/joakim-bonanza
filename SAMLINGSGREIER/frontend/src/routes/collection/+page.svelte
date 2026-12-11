@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from "svelte"
-	import { PUBLIC_API_URL } from "$env/static/public"
-	import { type Category, isCategory } from "$lib/category"
+	import { type Category, isCategory } from "#lib/category.ts"
 	// components
-	import Spinner from "$lib/components/Spinner.svelte"
-	import { type Item, isItem } from "$lib/item"
+	import Spinner from "#lib/components/Spinner.svelte"
+	import { type Item, isItem } from "#lib/item.ts"
+	import { PUBLIC_API_URL } from "$app/env/public"
 
 	let CLEAN_API_URL = PUBLIC_API_URL.replace(/\/$/, "")
 
